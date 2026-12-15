@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avlu: site yönetimi, aidat, kapı ve pano tek uygulamada</title>
+<meta name="description" content="Avlu ile site yönetimi aidatı toplar, gideri yazar, duyuruyu yapar; sakin borcunu, kargosunu, misafirini telefonundan görür. KVKK uyumlu, sunucular Türkiye'de.">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="stil.css">
+<style>
+.kahraman { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: end; padding: 40px 0 56px; border-bottom: 2px solid var(--murekkep); }
+.kahraman h1 { font-size: clamp(56px, 9vw, 112px); letter-spacing: -.01em; }
+.kahraman p.giris { font-size: 20px; max-width: 34ch; margin-top: 22px; }
+.kahraman .dugmeler { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.levha { background: var(--kobalt); color: #fff; border-radius: 6px; padding: 26px; display: flex; flex-direction: column; gap: 18px; }
+.plaka { display: inline-flex; border: 3px solid #fff; border-radius: 4px; align-self: flex-start; font: 800 54px/1 D, sans-serif; }
+.plaka b { background: #fff; color: var(--kobalt); padding: 4px 14px; font-weight: 800; }
+.plaka span { padding: 4px 16px; }
+.fis { background: #fff; color: var(--murekkep); border-radius: 4px; padding: 16px 18px; position: relative; }
+.fis .satir { display: flex; justify-content: space-between; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--cizgi); font-size: 15px; }
+.fis .satir:last-of-type { border-bottom: 0; font-weight: 600; }
+.kase { position: absolute; right: 14px; top: -16px; transform: rotate(-7deg); border: 2.5px solid var(--kirmizi); color: var(--kirmizi); border-radius: 4px; padding: 3px 10px 2px; font: 800 22px/1 D, sans-serif; background: #fff; }
+.iki { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-bottom: 2px solid var(--murekkep); }
+.iki > section { padding: 44px 32px 48px 0; }
+.iki > section + section { padding-left: 32px; border-left: 1px solid var(--cizgi); }
+.iki h2, .paket h2, .bolum h2 { font-size: clamp(38px, 5vw, 54px); margin-bottom: 18px; }
+.liste { list-style: none; padding: 0; margin: 0; }
+.liste li { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--cizgi); }
+.liste li b { font-weight: 600; min-width: 9.5em; }
+.paket { padding: 52px 0; border-bottom: 2px solid var(--murekkep); }
+.paketler { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1.5px solid var(--murekkep); border-radius: 6px; background: #fff; overflow: hidden; }
+.paketler > div { padding: 22px 20px 24px; display: flex; flex-direction: column; gap: 10px; }
+.paketler > div + div { border-left: 1px solid var(--cizgi); }
+.paketler h3 { font-size: 32px; }
+.paketler .fiyat { font: 800 46px/1 D, sans-serif; }
+.paketler .fiyat small { display: block; margin-top: 8px; font: 400 14px A, sans-serif; color: var(--gri); }
+.paketler ul { padding-left: 18px; margin: 4px 0 0; font-size: 15px; }
+.paketler li + li { margin-top: 5px; }
+.paketler .one { background: var(--murekkep); color: #fff; }
+.paketler .one .fiyat small { color: #b9c0cb; }
+.bolum { padding: 52px 0; border-bottom: 2px solid var(--murekkep); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 40px; }
+.adim { counter-reset: a; list-style: none; padding: 0; margin: 0; }
+.adim li { counter-increment: a; display: grid; grid-template-columns: 54px 1fr; gap: 6px 16px; padding: 14px 0; border-bottom: 1px solid var(--cizgi); }
+.adim li::before { content: counter(a); font: 800 44px/1 D, sans-serif; color: var(--kobalt); grid-row: span 2; }
+.adim b { font-weight: 600; }
+.magaza { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.magaza span { border: 1.5px solid var(--murekkep); border-radius: 8px; padding: 10px 14px; font-weight: 600; font-size: 14px; }
+@media (max-width: 900px) { .kahraman, .bolum { grid-template-columns: 1fr; } .iki { grid-template-columns: 1fr; } .iki > section + section { padding-left: 0; border-left: 0; border-top: 1px solid var(--cizgi); } .paketler { grid-template-columns: 1fr 1fr; } .paketler > div:nth-child(3) { border-left: 0; } .paketler > div:nth-child(n+3) { border-top: 1px solid var(--cizgi); } }
+@media (max-width: 520px) { .paketler { grid-template-columns: 1fr; } .paketler > div + div { border-left: 0; border-top: 1px solid var(--cizgi); } }
+</style>
+</head>
+<body>
+<div class="ic">
+  <header class="ust">
+    <svg class="isaret" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 2.5h19v19h-7.5v-7.5h-4V21.5H2.5z" fill="#1650A8"/></svg>
+    <b>Avlu</b>
+    <nav aria-label="Sayfa"><a href="#sakin">Sakinler için</a><a href="#yonetim">Yönetim için</a><a href="#paketler">Paketler</a><a href="https://panel.avlu.app">Yönetim paneli</a></nav>
+  </header>
+
+  <main>
+    <section class="kahraman">
+      <div>
+        <h1>Sitenin kapısı, aidatı, panosu tek uygulamada.</h1>
+        <p class="giris">Yönetim aidatı toplar, gideri yazar, duyuruyu yapar. Sakin borcunu, kargosunu ve misafirini telefonundan görür.</p>
+        <div class="dugmeler">
+          <a class="btn p" href="mailto:satis@avlu.app?subject=Avlu%20demo%20talebi">Siteniz için demo isteyin</a>
+          <a class="btn s" href="#paketler">Paketlere bakın</a>
+        </div>
+        <p class="magaza-not" style="margin-top:16px;font-size:15px;color:var(--gri)">Sakin uygulaması App Store ve Google Play'de.</p>
+      </div>
+      <div class="levha" aria-label="Uygulamadan bir görünüm: B 14 dairesinin ödenmiş aralık aidatı">
+        <span class="plaka"><b>B</b><span>14</span></span>
+        <div class="fis">
+          <span class="kase">ÖDENDİ</span>
+          <div class="satir"><span>Aralık aidatı</span><span>1.850,00 ₺</span></div>
+          <div class="satir"><span>Asansör revizyonu, 3/6</span><span>650,00 ₺</span></div>
+          <div class="satir"><span>Toplam</span><span>2.500,00 ₺</span></div>
+        </div>
+        <p>Makbuz telefona düşer, yönetim aynı anda görür.</p>
+      </div>
+    </section>
+
+    <div class="iki">
+      <section id="sakin">
+        <h2>Sakin için</h2>
+        <ul class="liste">
+          <li><b>Aidat</b><span>Borcunuzu, son ödeme gününü ve makbuzlarınızı görün; kartla ya da havaleyle ödeyin.</span></li>
+          <li><b>Misafir ve kurye</b><span>Kapı için tek kullanımlık kod oluşturun, gelince haber alın.</span></li>
+          <li><b>Kargo</b><span>Güvenliğe bırakılan paketiniz için bildirim gelir.</span></li>
+          <li><b>Talep</b><span>Arızayı fotoğrafla bildirin, kimin ilgilendiğini ve durumunu izleyin.</span></li>
+          <li><b>Pano ve anket</b><span>Duyuruları okuyun, gizli oyla karar verin.</span></li>
+          <li><b>Rezervasyon</b><span>Toplantı salonu, mangal alanı, kort; boş saatleri görün, ayırın.</span></li>
+          <li><b>Tadilat ve emlak</b><span>Ücretsiz keşif isteyin; sitedeki satılık ve kiralık daireleri görün.</span></li>
+        </ul>
+      </section>
+      <section id="yonetim">
+        <h2>Yönetim için</h2>
+        <ul class="liste">
+          <li><b>Tahakkuk</b><span>Tek formla bütün dairelere aidat; arsa payına göre bölüştürme.</span></li>
+          <li><b>Tahsilat</b><span>Ödeme en eski borçtan kapanır, fazlası alacak olarak bir sonraki aya sayılır.</span></li>
+          <li><b>Gecikme tazminatı</b><span>Kat Mülkiyeti Kanunu sınırında, ayda bir kez, bileşik olmadan.</span></li>
+          <li><b>Kasa ve banka</b><span>Hesaplar, virman, gelir-gider kaydı, firma ve personel ödemeleri.</span></li>
+          <li><b>Raporlar</b><span>Borçlular, daire ekstresi, gelir-gider tablosu; PDF ve Excel.</span></li>
+          <li><b>Denetim</b><span>Denetçi ve mali müşavir salt okur; kapanan yıla kayıt girilmez.</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <section class="paket" id="paketler">
+      <h2>Paketler</h2>
+      <div class="paketler">
+        <div><h3>Temel</h3><p class="fiyat">18 ₺ <small>daire başı, aylık, KDV hariç</small></p>
+          <ul><li>Aidat, tahsilat, borç takibi</li><li>Kasa-banka, gelir-gider, raporlar</li><li>Pano, anket, talepler</li><li>Tadilat keşfi, mağazalar, emlak</li><li>Gizlilik merkezi (KVKK)</li></ul></div>
+        <div class="one"><h3>Konfor</h3><p class="fiyat">34 ₺ <small>daire başı, aylık, KDV hariç</small></p>
+          <ul><li>Temel'deki her şey</li><li>Misafir, kargo, kapı modu</li><li>Rezervasyon, personel</li><li>Arsa payına göre oylama</li><li>Bütçe ve banka eşleştirme</li></ul></div>
+        <div><h3>Akıllı</h3><p class="fiyat">59 ₺ <small>daire başı, aylık, KDV hariç</small></p>
+          <ul><li>Konfor'daki her şey</li><li>Görüntülü diafon, kamera, alarm</li><li>Spor salonu ve otopark doluluğu</li><li>Kombi kontrolü</li><li>Cihaz kurulumu sonrası açılır</li></ul></div>
+        <div><h3>Kurumsal</h3><p class="fiyat">Teklifle</p>
+          <ul><li>Birden çok site tek ekranda</li><li>Kendi logonuz</li><li>Muhasebe programına aktarım</li></ul></div>
+      </div>
+    </section>
+
+    <section class="bolum">
+      <div><h2>Kişisel veri sitede kalır</h2></div>
+      <ul class="liste">
+        <li><b>Türkiye'de</b><span>Sunucular ve yedekler Türkiye'de tutulur.</span></li>
+        <li><b>Ayrı siteler</b><span>Her sitenin verisi veritabanı düzeyinde diğerlerinden yalıtılmıştır.</span></li>
+        <li><b>Borçlu listesi</b><span>Panoda, lobide ya da gruplarda paylaşılmaz; sakin yalnız kendi hesabını görür.</span></li>
+        <li><b>Gizli oy</b><span>Anketlerde kimin ne oy verdiğini yönetim de göremez.</span></li>
+        <li><b>Hesabı silme</b><span>Sakin hesabını uygulamadan kendisi siler.</span></li>
+      </ul>
+    </section>
+
+    <section class="bolum">
+      <div><h2>Nasıl başlanır</h2></div>
+      <ol class="adim">
+        <li><b>Bize yazın</b><span>Site adı, daire sayısı ve yönetici telefonu yeterli. 30 gün ücretsiz denersiniz.</span></li>
+        <li><b>Daireleri tanımlayın</b><span>Blok ve daire sayısını girin; banka hesabını ekleyin.</span></li>
+        <li><b>Sakinleri davet edin</b><span>Telefonlarına davet kodu gider ya da site kodunu panoya asarsınız.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="alt">
+    <span>Avlu</span>
+    <a href="gizlilik">Gizlilik politikası</a>
+    <a href="aydinlatma">KVKK aydınlatma metni</a>
+    <a href="kosullar">Kullanım koşulları</a>
+    <a href="hesap-silme">Hesabımı sil</a>
+    <a href="mailto:destek@avlu.app">destek@avlu.app</a>
+  </footer>
+</div>
+</body>
+</html>
